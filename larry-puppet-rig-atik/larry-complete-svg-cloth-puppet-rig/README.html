@@ -1,0 +1,50 @@
+<h1>Larry Gets Legs — The Complete SVG Cloth Puppet Rig</h1>
+<p><strong>Developed by MD. Atiqul Islam (Atik)</strong> &middot; <a href="mailto:atik.cmttiu1001@gmail.com">atik.cmttiu1001@gmail.com</a></p>
+
+<p>Larry has a body, several uniforms, and a megaphone. Giving him the megaphone was a decision we made.</p>
+<p>This is the complete local build of Larry’s full-body rig from <strong>Wuppet Workshop</strong>. The pen includes the stage, JavaScript, stylesheet, WebP artwork, and recorded face test. You can open it up and see how the character goes together, from the tiny mouth patches to the very large hat.</p>
+<h2>Put Larry through rehearsal</h2>
+<p>Press <strong>Play</strong> for Larry’s recorded face test. Open <strong>Controls</strong> to try expressions, individual speech shapes, costumes, and body moves. Try <strong>Parade</strong> in the drum major uniform, <strong>Conduct</strong> with the baton, or <strong>Action!</strong> with the megaphone. <strong>Behind the playboard</strong> frames Larry waist-up for talking scenes. Enable <strong>Gestures during the performance</strong> to see how his delivery changes when his body joins in.</p>
+<h2>How we built him</h2>
+<p><strong>Start with the face.</strong> Larry’s felt head is a WebP image surrounded by smaller layers for the brows, nose, lids, and mouth. The rig moves the pupils and brows and swaps mouth patches for speech shapes and expressions. The built-in performance uses a local MP3 and caption timings embedded in the JavaScript. The export includes the SRT as a separate reference. During a pause, an expressive mouth shape can hold the reaction instead of snapping back to a neutral face.</p>
+<p><strong>Give him a skeleton, then cover it in cloth.</strong> A move places Larry’s hands and feet. JavaScript works out where to bend the elbows and knees using a two-segment limb calculation. The visible arm or leg is a continuous curved SVG shape, textured with felt. That gives us the control of jointed limbs and the look of a soft puppet. The wrists can lag and droop, and the hands switch poses for pointing, waving, and gripping props. Torso lean, breathing, and head tilts add movement between the big gestures.</p>
+<p><strong>Fit the wardrobe to the same body.</strong> The <code>COSTUMES</code> table in <code>script.js</code> describes the fabrics, sleeve lengths, collars, trouser legs, hats, trim, and props. Sleeves and trouser legs bend with the rig, so the cloth travels with the limb. A costume can assign a prop to a hand, and the hand stays in its grip pose during the move. The baton, mace, and megaphone give Larry very different reasons to raise an arm.</p>
+<h2>Where the files live</h2>
+<table>
+<thead>
+<tr>
+<th>File or folder</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.html</code></td>
+<td>Defines the SVG stage and controls and loads the local CSS and JavaScript</td>
+</tr>
+<tr>
+<td><code>style.css</code></td>
+<td>Styles the stage, playback buttons, and control drawer</td>
+</tr>
+<tr>
+<td><code>script.js</code></td>
+<td>Runs the face, body, costumes, movement, and recorded performance</td>
+</tr>
+<tr>
+<td><code>images/</code></td>
+<td>Holds the face layers, mouth patches, felt, and fabric textures</td>
+</tr>
+<tr>
+<td><code>audio/larry-face.mp3</code> and <code>larry-face.srt</code></td>
+<td>Supply the recorded dialogue and its caption reference</td>
+</tr>
+</tbody>
+</table>
+<p>To run the export away from CodePen, serve the contents of <code>src/</code> or <code>dist/</code> together over a local static server. The relative paths let the page find its artwork and audio beside the code.</p>
+<h2>How we share Wuppets in production</h2>
+<p>This workshop build keeps its dependencies beside the page so the whole rig is easy to inspect. In production we serve reusable files from our <strong>Cloudflare-hosted workshop domain</strong>, <code>files.wuppetworkshop.com</code>. The page can reference a shared asset by URL. For example, a compatible character can use the same mouth shapes or fabric tiles, and two shows can call for the same backdrop or prop. Each show can still bring its own dialogue and timing.</p>
+<p>We can also serve a complete character build from Cloudflare. In the hosted Larry pen, the HTML supplies a mount point and URLs for the script and stylesheet. The browser loads those files and builds the puppet on the page. That gives approved pages a way to bring in the same Larry without copying his code into each Pen. A fix published at a shared URL can reach every page using it as caches refresh. A versioned URL lets a finished scene keep the exact build it rehearsed with.</p>
+<h2>Why we’re doing this for Tappable Stories</h2>
+<p>A tappable story lets the audience call a cue while we shape what happens after it. Imagine tapping a bandstand and seeing Larry lift his baton, wait for everyone to settle, and finally bring it down. The tap starts the scene. His posture and the length of that pause tell you whether he’s a seasoned conductor or a man hoping nobody asks to see his credentials.</p>
+<p>This pen is where we can rehearse those details before they go into a story. We can reuse the puppet and still give each scene its own pace, gestures, and jokes. The rig can be as sophisticated as it needs to be. Onstage, I want it to feel like a little felt puppet taking his job slightly too seriously.</p>
+<p><em>Dreams by Mark. Magic by Oscar. A Tappable Stories production.</em></p>

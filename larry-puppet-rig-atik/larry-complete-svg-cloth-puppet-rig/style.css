@@ -1,0 +1,144 @@
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#14110f;color:#f6f1ea;font:15px/1.45 Montserrat,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow:hidden}
+button,select{font:inherit;color:#fff;cursor:pointer;border-radius:0}
+
+/* ---------- The theater ---------- */
+.theater{position:fixed;inset:0;overflow:hidden;background:#14110f}
+.spotlight{position:absolute;left:50%;top:-12%;width:min(120vw,1100px);height:105%;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(ellipse 42% 58% at 50% 46%,rgba(255,226,180,.20) 0%,rgba(255,210,150,.08) 45%,rgba(255,200,140,0) 72%);
+  animation:flicker 9s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:1}48%{opacity:.93}52%{opacity:.98}}
+
+.marquee{position:absolute;top:18px;left:22px;z-index:3}
+.marquee h1{margin:0;font:600 1.6rem/1 Georgia,"Times New Roman",serif;letter-spacing:.06em;color:#ffe7c4}
+.marquee p{margin:4px 0 0;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#b9a58a}
+
+/* ---------- The puppet stage ---------- */
+.stage{position:absolute;inset:0;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#puppet{position:absolute;top:5vh;left:50%;height:80vh;width:auto;transform:translateX(-50%);overflow:visible}
+#rig,#larry-rig{transform-box:fill-box;transform-origin:50% 95%}
+/* ---------- Caption and play bar ---------- */
+.caption-bar{position:absolute;left:0;right:0;bottom:18px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 16px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.caption{min-height:1.6em;margin:0;max-width:640px;text-align:center;font:600 1.1rem/1.4 Montserrat,system-ui,sans-serif;color:#fff4e4;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.caption:empty{visibility:hidden}
+.playbar{display:flex;gap:10px}
+.play{min-width:132px;padding:11px 22px;border-radius:0;border:1px solid #c9a46d;background:linear-gradient(#a8763b,#7c5222);font-weight:700;letter-spacing:.05em;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.play::before{content:"";display:inline-block;margin-right:9px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;vertical-align:-1px}
+.play.playing::before{width:10px;height:13px;border:0;border-left:3.5px solid #fff;border-right:3.5px solid #fff;vertical-align:-2px}
+.ghost{padding:10px 18px;border-radius:0;border:1px solid #6b5a46;background:#2a231d}
+.ghost.small{padding:6px 14px;font-size:.85rem}
+.play:hover,.ghost:hover{filter:brightness(1.15)}
+.credit{margin:0;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#8a7a66}
+
+/* ---------- Toggle and drawer ---------- */
+.drawer-toggle{position:fixed;top:16px;right:18px;z-index:20;padding:9px 16px 9px 38px;border-radius:0;border:1px solid #6b5a46;background:#2a231d}
+.drawer-toggle::before{content:"";position:absolute;left:15px;top:50%;width:14px;height:2px;background:#fff;box-shadow:0 -5px 0 #fff,0 5px 0 #fff;transform:translateY(-50%)}
+body.drawer-open .drawer-toggle::before{box-shadow:none;transform:translateY(-50%) rotate(45deg)}
+body.drawer-open .drawer-toggle::after{content:"";position:absolute;left:15px;top:50%;width:14px;height:2px;background:#fff;transform:translateY(-50%) rotate(-45deg)}
+
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:10;width:min(620px,100vw);overflow-y:auto;padding:68px 20px 28px;
+  background:#1a1613;border-left:1px solid #3e342b;box-shadow:-20px 0 40px rgba(0,0,0,.4);
+  transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.drawer-head h2{margin:0;font:700 1.2rem Montserrat,system-ui,sans-serif;letter-spacing:.02em;color:#ffe7c4}
+.drawer-head .ghost{display:none}
+.drawer h3{margin:20px 0 8px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#c9a46d}
+.drawer section{border-top:1px solid #3a3029}
+.drawer button:not(.ghost),.drawer select{background:#2c2621;border:1px solid #5a4a3a;border-radius:0;padding:8px}
+.drawer button.active{background:#c9a46d;border-color:#ffe7c4;color:#1a1206}
+.drawer button:hover{filter:brightness(1.15)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.grid button{font-size:.8rem;padding:8px 2px!important}
+.row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+label{display:block;margin:10px 0;font-size:.9rem;color:#e6dccf}
+label.check{display:flex;gap:8px;align-items:center}
+input[type=range],audio{width:100%;accent-color:#c9a46d}
+input[type=file]{display:block;max-width:100%;margin-top:4px;font-size:.8rem}
+.status{color:#ffe7c4;font-weight:600;font-size:.88rem}
+/* Backstage in two chapters (13 Dec): WARDROBE and PULL THE STRINGS, each under a gold rule and a gold heading */
+#drawer .wardrobe-head,#drawer .strings-head{margin:26px 0 12px;padding-top:18px;border-top:0}
+#drawer .strings-head{margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#drawer .strings-head .fold-all{margin:0}
+#drawer .wardrobe-head h3,#drawer .strings-head h3{margin:0!important;font:700 1.05rem/1.1 Montserrat,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e7c26a}
+#drawer section:has(#wardrobe),#drawer section:has(> details.fold){border-top:0}
+#drawer .closet-status.done{display:none}
+/* the rig's workshop status line ("Phoneme U → OO") stays out of sight for visitors */
+#drawer .status{display:none}
+/* PREVIEW buttons (13 Dec): full-width gold bars with a play triangle, so nobody misses them */
+#drawer #previewPhonemes,#drawer #previewExpressions{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:6px;padding:13px 16px;border:2px solid #e7c26a;border-radius:0;background:#e7c26a;color:#1c1208;font:700 .85rem/1 Montserrat,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#drawer #previewPhonemes::before,#drawer #previewExpressions::before{content:"";border-left:11px solid #1c1208;border-top:7px solid transparent;border-bottom:7px solid transparent}
+#drawer #previewPhonemes:hover,#drawer #previewExpressions:hover{background:#f3d98f;border-color:#f3d98f;filter:none}
+/* BREATHING ROOM (13 Dec): each folded section and each part inside it reads as its own block */
+/* the bars under Pull the Strings sit as close together as the Wardrobe's */
+#drawer details.fold>summary{margin:6px 0 0}
+#drawer details.fold[open]>summary{margin-bottom:12px}
+/* a short line under Backstage, WARDROBE and PULL THE STRINGS saying what each part is for */
+#drawer .chapter-note{margin:0 0 14px;font:500 .9rem/1.45 Montserrat,system-ui,sans-serif;color:rgba(242,233,220,.74)}
+#drawer .wardrobe-head,#drawer .strings-head{margin-bottom:8px}
+#drawer .backstage-note{margin:6px 0 4px}
+#drawer details.fold[open]{padding-bottom:22px}
+#drawer details.fold h3{margin:32px 0 12px;padding-top:22px;border-top:0}
+#drawer details.fold>summary+h3{margin-top:18px;padding-top:0;border-top:0}
+#drawer .say{margin:30px 0 8px;padding-top:22px;border-top:0}
+#drawer .say+label.check{margin-top:28px;padding-top:22px;border-top:0}
+/* no horizontal rules anywhere in Backstage (Mark, 13 Dec): spacing alone sets the sections apart */
+#drawer section{border-top:0}
+#drawer details.fold .row{margin-top:14px}
+#wardrobe details.cat[open]{padding-bottom:10px}
+/* the button grids never run past the panel's edge: long names wrap inside their buttons */
+#drawer .grid>*{min-width:0;overflow-wrap:anywhere}
+/* the drawer's contents sit in one inner box (script.js), which scrolls on its own on phones */
+.drawer-scroll{min-height:100%}
+/* Open all / Close all (the Wardrobe's own toggle) */
+#drawer .fold-all{margin-left:auto;margin-right:8px;padding:7px 12px;border-radius:0;border:1px solid #c9a46d;background:transparent;color:#ffe7c4;font:600 .72rem/1 Montserrat,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+#drawer .fold-all:hover{background:#2c2621;color:#fff;filter:none}
+/* Make Larry say: type a line, he mouths it, the words show in his caption bar */
+.say{margin:14px 0 6px}
+.say>label{margin:0 0 6px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#c9a46d}
+.say-row{display:flex;gap:6px}
+.say-row input{flex:1;min-width:0;padding:8px 10px;border-radius:0;border:1px solid #5a4a3a;background:#14110f;color:#fff;font:inherit;font-size:.9rem}
+.say-row input:focus{outline:2px solid #c9a46d;outline-offset:0}
+.say-row input::placeholder{color:#8a7d6e}
+.say-count{margin-top:4px;font-size:.72rem;color:#a3978a;text-align:right}
+.say-count.full{color:#c9a46d}
+.note{font-size:.8rem;color:#a3978a;margin-top:20px}
+
+/* Desktop: slide the head left so the drawer never covers it */
+@media (min-width:900px){
+  body.drawer-open .stage,body.drawer-open .caption-bar{transform:translateX(-310px)}
+}
+/* Phones: drawer covers the screen, so give it its own close button */
+@media (max-width:899px){
+  .drawer-head .ghost{display:inline-block}
+  body.drawer-open .drawer-toggle{display:none}
+  .drawer{padding-top:22px}
+  #puppet{top:10vh;height:min(68vh,130vw)}
+  .marquee h1{font-size:1.3rem}
+  .drawer-toggle{width:44px;height:44px;padding:0;font-size:0}
+  .drawer-toggle::before{left:14px}
+}
+/* PHONES: THE HALF-HEIGHT BACKSTAGE (Mark, 13 Dec). The drawer rises from the bottom to just over half the screen and
+   scrolls inside; Larry shrinks into the top half (script.js works out his size). The gold-edged tab is the drawer's
+   own open / close toggle: it sits on the bottom edge when shut and rides up on the drawer's top edge when open. */
+.drawer-tab{display:none}
+@media (max-width:899px){
+  .caption-bar{bottom:40px}
+  .drawer{top:auto;left:0;right:0;bottom:0;width:100%;height:56vh;height:56dvh;padding:0;overflow:visible;border-left:0;box-shadow:0 -14px 34px rgba(0,0,0,.5);transform:translateY(100%)}
+  .drawer.open{transform:none}
+  .drawer-scroll{height:100%;overflow-y:auto;padding:16px 18px 28px;overscroll-behavior:contain}
+  .drawer-head .ghost{display:none}
+  .drawer-tab{position:absolute;left:0;right:0;top:-32px;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;height:32px;padding:0;border:0;border-top:2px solid #c9a46d;border-radius:0;background:#1a1613;color:#e7c26a;font:700 .74rem/1 Montserrat,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 -6px 18px rgba(0,0,0,.35)}
+  .drawer-tab-arrow{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:7px solid currentColor;transition:transform .3s}
+  body.drawer-open .drawer-tab-arrow{transform:rotate(180deg)}
+  body.lw-touring .drawer-tab{cursor:not-allowed}
+  #puppet{transform-origin:50% 0;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  /* with the drawer up, only the caption line stays, just above the tab, so Make Larry Say still reads */
+  body.drawer-open .caption-bar>:not(.caption){display:none}
+  body.drawer-open .caption-bar{transform:translateY(calc(4px - 56vh));transform:translateY(calc(4px - 56dvh))}
+  body.drawer-open .lw-cap{bottom:calc(56vh + 42px);bottom:calc(56dvh + 42px)}
+}
+@media (prefers-reduced-motion:reduce){.spotlight{animation:none}}

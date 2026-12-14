@@ -1,0 +1,14 @@
+/* Atik's Studio: extra features by MD. Atiqul Islam (Atik) */
+.credit a{color:#e2b54e;text-decoration:none;border-bottom:1px dotted #e2b54e}
+.credit a:hover{color:#fbe7a1}
+#studio textarea{width:100%;box-sizing:border-box;background:#1b1612;color:#eee3d2;border:1px solid #3a3029;border-radius:8px;padding:8px;font:.78rem/1.4 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+#studio code{background:#2a2119;padding:1px 4px;border-radius:4px;font-size:.72rem}
+#studio select,#studio input[type=text]{max-width:100%}
+#studio .row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#studio .live{background:#b3261e!important;color:#fff!important}
+.dev-card{margin-top:14px;padding:12px;border:1px solid #3a3029;border-radius:10px;background:linear-gradient(135deg,#241c15,#1a1511);display:flex;flex-direction:column;gap:3px;font-size:.8rem}
+.dev-card strong{color:#e2b54e;letter-spacing:.08em;text-transform:uppercase;font-size:.68rem}
+.dev-card a{color:#9fd0ff;word-break:break-all}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+#toastStudio{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#241c15;color:#eee3d2;border:1px solid #e2b54e;border-radius:999px;padding:8px 16px;font-size:.8rem;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}
+#toastStudio.on{opacity:1}

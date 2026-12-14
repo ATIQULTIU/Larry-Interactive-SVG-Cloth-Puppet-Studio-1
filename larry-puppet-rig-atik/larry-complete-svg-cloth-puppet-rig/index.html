@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Larry — Costume Rig · Developed by MD. Atiqul Islam (Atik)</title>
+<meta name="author" content="MD. Atiqul Islam (Atik)">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./extras.css">
+<!-- Larry's Wardrobe: 54 costumes in six categories, with saved pictures, shared from the Wuppet warehouse (the Costume Closet uses it too) -->
+<link rel="stylesheet" href="https://files.wuppetworkshop.com/rigs/larry/wardrobe/v1/wardrobe.css?v=1.9.1">
+<!-- the show: How Larry Got a Body, from the Wuppet warehouse on Cloudflare. Delete these two lines for just the rig. -->
+<link rel="stylesheet" href="https://files.wuppetworkshop.com/shows/larry-got-a-body/show.css?v=1.6.0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+</head>
+<body>
+<div class="theater">
+  <div class="spotlight" aria-hidden="true"></div>
+  <header class="marquee">
+    <h1>Larry</h1>
+    <p>Wuppet Workshop &middot; Cloth Puppet Rig v8</p>
+  </header>
+
+  <main class="stage">
+    <svg id="puppet" viewBox="0 -200 1000 2150" role="img" aria-label="Larry, a felt puppet, on a stage">
+      <defs>
+
+          <radialGradient id="sclera" cx="40%" cy="30%" r="80%">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset=".62" stop-color="#f7f4ef"/>
+            <stop offset=".9" stop-color="#d9cdc6"/>
+            <stop offset="1" stop-color="#b9a7a4"/>
+          </radialGradient>
+          <radialGradient id="lidShade" cx="45%" cy="32%" r="62%">
+            <stop offset="0" stop-color="#fff3e0" stop-opacity=".18"/>
+            <stop offset=".55" stop-color="#7a3208" stop-opacity="0"/>
+            <stop offset="1" stop-color="#5a2005" stop-opacity=".5"/>
+          </radialGradient>
+          <filter id="lidShadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+          <clipPath id="leftClip"><ellipse id="leftMask" cx="528" cy="573" rx="105" ry="121"/></clipPath>
+          <clipPath id="rightClip"><ellipse id="rightMask" cx="779" cy="573" rx="105" ry="121"/></clipPath>
+          <clipPath id="leftLidClip"><path id="leftLidShape" d=""/></clipPath>
+          <clipPath id="rightLidClip"><path id="rightLidShape" d=""/></clipPath>
+        
+        <pattern id="pat-skin" patternUnits="userSpaceOnUse" width="317" height="317"><image href="images/felt-skin.webp" width="317" height="317"/></pattern>
+        <filter id="silhouette" filterUnits="userSpaceOnUse" x="-1500" y="-600" width="4000" height="3200" color-interpolation-filters="sRGB">
+          <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 .01  0 0 0 .62 0"/><feGaussianBlur stdDeviation="10"/>
+        </filter>
+        <clipPath id="wallClip"><rect x="-3000" y="-1000" width="7000" height="2848"/></clipPath>
+        <filter id="castShadow" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2000" height="2600"><feGaussianBlur stdDeviation="7"/></filter>
+        <filter id="softFold" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2000" height="2600"><feGaussianBlur stdDeviation="2.2"/></filter>
+        <filter id="hblur" filterUnits="userSpaceOnUse" x="-160" y="-90" width="320" height="330"><feGaussianBlur stdDeviation="6"/></filter>
+        <radialGradient id="torsoShade" cx="46%" cy="26%" r="78%">
+          <stop offset="0" stop-color="#fff2dc" stop-opacity=".07"/><stop offset=".5" stop-color="#7a3208" stop-opacity="0"/><stop offset="1" stop-color="#2a0e02" stop-opacity=".5"/>
+        </radialGradient>
+        <linearGradient id="neckShade" x1="0" x2="1"><stop offset="0" stop-color="#4a1803" stop-opacity=".45"/><stop offset=".5" stop-color="#4a1803" stop-opacity="0"/><stop offset="1" stop-color="#4a1803" stop-opacity=".45"/></linearGradient>
+        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4630"/><stop offset=".05" stop-color="#4a2f20"/><stop offset=".4" stop-color="#22140d"/><stop offset="1" stop-color="#140b07"/></linearGradient>
+        <filter id="fuzz" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="furry" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2000" height="2500">
+          <feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="2" seed="9" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="softS" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2000" height="2500"><feGaussianBlur stdDeviation="6"/></filter>
+        <filter id="soft"><feGaussianBlur stdDeviation="12"/></filter>
+        <filter id="shadowBlur" filterUnits="userSpaceOnUse" x="-500" y="1600" width="2000" height="500"><feGaussianBlur stdDeviation="14"/></filter>
+        <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5236"/><stop offset=".08" stop-color="#5c3b26"/><stop offset=".45" stop-color="#2e1d13"/><stop offset="1" stop-color="#140b07"/></linearGradient>
+        <pattern id="boards" patternUnits="userSpaceOnUse" width="220" height="2400" x="-30"><rect width="220" height="2400" fill="none"/><path d="M0 0V2400" stroke="#1a0f09" stroke-opacity=".45" stroke-width="4"/></pattern>
+        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a1"/><stop offset=".45" stop-color="#e2b54e"/><stop offset="1" stop-color="#9c6d1f"/></linearGradient>
+        <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c6d1f"/><stop offset=".5" stop-color="#fbe7a1"/><stop offset="1" stop-color="#9c6d1f"/></linearGradient>
+        <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9ccd2"/><stop offset="1" stop-color="#7d828c"/></linearGradient>
+        <linearGradient id="visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a40"/><stop offset=".35" stop-color="#0d0d10"/><stop offset="1" stop-color="#000"/></linearGradient>
+        <radialGradient id="pool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".22"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+        <clipPath id="torsoClip"><path d="M500 790 C612 790 690 812 716 872 C752 962 754 1150 738 1300 C730 1380 640 1422 500 1422 C360 1422 270 1380 262 1300 C246 1150 248 962 284 872 C310 812 388 790 500 790 Z"/></clipPath>
+        <g id="hand">
+          <ellipse cx="-34" cy="26" rx="15" ry="30" transform="rotate(-28 -34 26)" fill="url(#pat-skin)" stroke="#6b2a08" stroke-opacity=".5" stroke-width="5"/>
+          <path d="M-36 -6 C-44 34 -34 86 0 92 C34 86 44 34 36 -6 Z" fill="url(#pat-skin)" stroke="#6b2a08" stroke-opacity=".5" stroke-width="5"/>
+          <path d="M-36 -6 C-44 34 -34 86 0 92 C34 86 44 34 36 -6 Z" fill="url(#torsoShade)"/>
+          <path d="M-11 46 L-12 86 M12 46 L12 86" stroke="#4a1803" stroke-opacity=".35" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </g>
+        <!-- costume fabrics get added here by script.js -->
+        <g id="fabricDefs"></g>
+      </defs>
+
+      <g id="floor">
+        <rect x="-3000" y="1840" width="7000" height="2400" fill="url(#floorGrad)"/>
+        <rect x="-3000" y="1840" width="7000" height="2400" fill="url(#boards)"/>
+        <rect x="-3000" y="1840" width="7000" height="6" fill="#9a6c4a"/>
+        <ellipse cx="500" cy="1870" rx="420" ry="60" fill="url(#pool)"/>
+      </g>
+      <g id="footShadows" filter="url(#shadowBlur)">
+        <ellipse id="shadowL" cx="400" cy="1862" rx="80" ry="16" fill="#000" opacity=".55"/>
+        <ellipse id="shadowR" cx="600" cy="1862" rx="80" ry="16" fill="#000" opacity=".55"/>
+      </g>
+      <g id="castShade" clip-path="url(#wallClip)">
+        <use href="#actor" filter="url(#silhouette)" transform="translate(500 1850) skewX(-24) scale(1.07 1) translate(-500 -1850)"/>
+      </g>
+      <g id="actor">
+      <g id="behindLegs"></g>
+      <g id="legs"><g id="legL"></g><g id="legR"></g></g>
+      <g id="body">
+        <!-- Layer order, back to front. Costume layers are filled by script.js. -->
+        <g id="upperL"></g><g id="upperR"></g>
+        <g id="costumeBack"></g>
+        <g filter="url(#fuzz)">
+          <rect x="432" y="660" width="136" height="170" rx="40" fill="url(#pat-skin)"/>
+          <rect x="432" y="660" width="136" height="170" rx="40" fill="url(#neckShade)"/>
+          <path id="torso" d="M500 790 C612 790 690 812 716 872 C752 962 754 1150 738 1300 C730 1380 640 1422 500 1422 C360 1422 270 1380 262 1300 C246 1150 248 962 284 872 C310 812 388 790 500 790 Z" fill="url(#pat-skin)"/>
+          <path d="M500 790 C612 790 690 812 716 872 C752 962 754 1150 738 1300 C730 1380 640 1422 500 1422 C360 1422 270 1380 262 1300 C246 1150 248 962 284 872 C310 812 388 790 500 790 Z" fill="url(#torsoShade)"/>
+          <g clip-path="url(#torsoClip)"><path d="M500 790 C612 790 690 812 716 872 C752 962 754 1150 738 1300 C730 1380 640 1422 500 1422 C360 1422 270 1380 262 1300 C246 1150 248 962 284 872 C310 812 388 790 500 790 Z" fill="none" stroke="#4a1803" stroke-opacity=".5" stroke-width="44" filter="url(#softS)"/></g>
+        </g>
+        <g id="costumeFront"></g>
+
+        <g id="headPivot">
+          <ellipse cx="500" cy="770" rx="120" ry="38" fill="#2a1005" opacity=".55" filter="url(#soft)"/>
+          <g id="rig">
+            <g transform="translate(93 20) scale(.61966)">
+
+        
+
+        <image id="headImg" href="images/larry-head.webp" x="0" y="0" width="1312" height="1199"/>
+
+        <g id="mouths">
+          <image data-mouth="rest"  href="images/mouth-rest.webp"  x="395" y="781" width="520" height="362"/>
+          <image data-mouth="small" href="images/mouth-small.webp" x="395" y="781" width="520" height="362" display="none"/>
+          <image data-mouth="AH"    href="images/mouth-AH.webp"    x="395" y="781" width="520" height="362" display="none"/>
+          <image data-mouth="OH"    href="images/mouth-OH.webp"    x="395" y="781" width="520" height="362" display="none"/>
+          <image data-mouth="OO"    href="images/mouth-OO.webp"    x="395" y="781" width="520" height="362" display="none"/>
+          <image data-mouth="EE"    href="images/mouth-EE.webp"    x="395" y="781" width="520" height="362" display="none"/>
+          <image data-mouth="FV"    href="images/mouth-FV.webp"    x="395" y="781" width="520" height="362" display="none"/>
+          <image data-mouth="laugh" href="images/mouth-laugh.webp" x="395" y="781" width="520" height="362" display="none"/>
+          <image data-mouth="frown" href="images/mouth-frown.webp" x="395" y="781" width="520" height="362" display="none"/>
+          <image data-mouth="pout" href="images/mouth-pout.webp" x="395" y="781" width="520" height="362" display="none"/>
+          <image data-mouth="grimace" href="images/mouth-grimace.webp" x="395" y="781" width="520" height="362" display="none"/>
+        </g>
+
+        <!-- Eyeballs: shaded ping-pong balls -->
+        <ellipse id="leftEye" cx="528" cy="573" rx="105" ry="121" fill="url(#sclera)" stroke="#3b2927" stroke-opacity=".3" stroke-width="3"/>
+        <ellipse id="rightEye" cx="779" cy="573" rx="105" ry="121" fill="url(#sclera)" stroke="#3b2927" stroke-opacity=".3" stroke-width="3"/>
+
+        <g clip-path="url(#leftClip)">
+          <g id="leftPupil"><circle cx="528" cy="580" r="49" fill="#171113"/><circle cx="509" cy="560" r="7" fill="#fff"/><circle cx="542" cy="594" r="4" fill="#fff" opacity=".95"/></g>
+          <!-- Felt eyelid: forehead felt, shaded to wrap the eyeball -->
+          <path id="leftLidShadow" d="" fill="none" stroke="#2a1206" stroke-opacity=".45" stroke-width="16" filter="url(#lidShadow)"/>
+          <g clip-path="url(#leftLidClip)"><image href="images/eye-lid-felt.webp" x="358" y="433" width="340" height="280" preserveAspectRatio="none"/><ellipse id="leftLidBall" cx="528" cy="573" rx="105" ry="121" fill="url(#lidShade)"/></g>
+          <path id="leftLidEdge" d="" fill="none" stroke="#6b2f0c" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g clip-path="url(#rightClip)">
+          <g id="rightPupil"><circle cx="779" cy="580" r="49" fill="#171113"/><circle cx="760" cy="560" r="7" fill="#fff"/><circle cx="793" cy="594" r="4" fill="#fff" opacity=".95"/></g>
+          <path id="rightLidShadow" d="" fill="none" stroke="#2a1206" stroke-opacity=".45" stroke-width="16" filter="url(#lidShadow)"/>
+          <g clip-path="url(#rightLidClip)"><image href="images/eye-lid-felt.webp" x="609" y="433" width="340" height="280" preserveAspectRatio="none"/><ellipse id="rightLidBall" cx="779" cy="573" rx="105" ry="121" fill="url(#lidShade)"/></g>
+          <path id="rightLidEdge" d="" fill="none" stroke="#6b2f0c" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+        </g>
+
+        <image id="browL" href="images/brow-left.webp" x="400" y="338" width="219" height="124"/>
+        <image id="browR" href="images/brow-right.webp" x="673" y="338" width="219" height="124"/>
+        <image id="nose" href="images/nose.webp" x="536" y="579" width="273" height="251"/>
+      
+            </g>
+          </g>
+          <g id="hatLayer"></g>
+        </g>
+        <g id="foreL"></g><g id="foreR"></g>
+        <g id="costumeTop"></g>
+        <g id="propL"></g><g id="propR"></g>
+      </g>
+
+      </g>
+
+      <g id="skeleton" display="none" fill="none" stroke="#7fd1ff" stroke-width="7" stroke-linecap="round"></g>
+
+      <!-- playboard: the stage edge for waist-up shows (switch in Controls) -->
+      <g id="playboard" display="none">
+        <rect x="-3000" y="1300" width="7000" height="2400" fill="url(#wood)"/>
+        <rect x="-3000" y="1300" width="7000" height="7" fill="#8a6044"/>
+      </g>
+    </svg>
+  </main>
+
+  <div class="caption-bar">
+    <p id="subtitleText" class="caption" aria-live="off"></p>
+    <div class="playbar">
+      <button id="playPerformance" class="play">Play</button>
+      <button id="restartPerformance" class="ghost">Restart</button>
+    </div>
+    <p class="credit">Developed by <a href="mailto:atik.cmttiu1001@gmail.com">MD. Atiqul Islam (Atik)</a></p>
+  </div>
+</div>
+
+<button id="drawerToggle" class="drawer-toggle" aria-controls="drawer" aria-expanded="false">Backstage</button>
+<aside id="drawer" class="drawer" aria-hidden="true" aria-label="Backstage: Larry's rig">
+  <div class="drawer-head">
+    <h2>Backstage</h2>
+    <button id="drawerClose" class="ghost small">Close</button>
+  </div>
+  <p class="chapter-note backstage-note">Larry's dressing room. Everything you touch back here happens to him live on stage.</p>
+  <div id="status" class="status">Ready &middot; Rest</div>
+
+  <section>
+    <h3>Wardrobe</h3>
+    <p class="chapter-note">Complete costumes, ready for the demo. Tap one and Larry changes on the spot. In production, every hat, coat and prop is its own piece, so they can be mixed and matched into any look.</p>
+    <div id="wardrobe"></div>
+    <div id="costumeButtons" hidden></div>
+  </section>
+
+  <section>
+    <h3>Body moves</h3>
+    <div class="grid three" id="moveButtons"></div>
+    <div class="say">
+      <label for="sayText">Make Larry say</label>
+      <div class="say-row"><input type="text" id="sayText" maxlength="120" placeholder="Sammie, please stop taking bows." autocomplete="off" aria-describedby="sayCount"><button id="sayGo" type="button">Talk</button></div>
+      <div class="say-count" id="sayCount" aria-live="polite">0 / 120</div>
+    </div>
+    <label class="check"><input type="checkbox" id="autoGestures" checked> Gestures during the performance</label>
+    <label class="check"><input type="checkbox" id="showSkeleton"> Show the skeleton</label>
+    <label class="check"><input type="checkbox" id="usePlayboard"> Behind the playboard (waist up)</label>
+    <label class="check"><input type="checkbox" id="armRods" checked> Arm rods (waist-up only)</label>
+    <label class="check"><input type="checkbox" id="spotShadow" checked> Spotlight shadow</label>
+  </section>
+
+  <!-- Performance: hidden from view, but kept on the page. Larry's narration and his own Play and Stop live here,
+       and the show's Play, Rig and Reset buttons drive him through them. -->
+  <section hidden aria-hidden="true">
+    <h3>Performance</h3><style>section:has(> #voice){display:none!important}</style>
+    <audio id="voice" controls src="New%20Larry%20narration.mp3" preload="metadata"></audio>
+    <label class="file">Try another recording <input type="file" id="upload" accept="audio/*"></label>
+    <div class="row"><button id="scene">Act a scene</button><button id="silent">Silent talk</button><button id="stop">Stop</button></div>
+  </section>
+
+
+  <section id="studio">
+    <h3>Atik's Studio</h3>
+    <p class="chapter-note">Extra features: real voice with lip-sync, microphone puppeteering, a script director, dev jokes and more. Keys 1&ndash;9 trigger moves, J tells a joke, R picks a random costume.</p>
+    <div class="say">
+      <label for="ttsText">Speak with a real voice (lip-synced)</label>
+      <div class="say-row"><input type="text" id="ttsText" maxlength="200" placeholder="Hello, I am Larry!" autocomplete="off"><button id="ttsGo" type="button">Speak</button></div>
+      <label>Voice <select id="ttsVoice"></select></label>
+      <label>Speed <input type="range" id="ttsRate" min="0.6" max="1.6" step="0.1" value="1"></label>
+      <label>Pitch <input type="range" id="ttsPitch" min="0.5" max="2" step="0.1" value="1"></label>
+    </div>
+    <div class="row"><button id="micToggle" type="button">Mic lip-sync: off</button><button id="jokeBtn" type="button">Dev joke</button></div>
+    <label class="check"><input type="checkbox" id="eyeFollow"> Eyes follow my cursor</label>
+    <label class="check"><input type="checkbox" id="pokeOn" checked> Poke Larry (click him)</label>
+    <label>Stage lights <select id="lightTheme"><option value="warm">Warm</option><option value="cool">Cool blue</option><option value="neon">Neon pink</option><option value="forest">Forest green</option><option value="gold">Gold</option><option value="off">Dim</option></select></label>
+    <div class="row"><button id="randCostume" type="button">Surprise costume</button><button id="confettiBtn" type="button">Confetti</button></div>
+    <div class="say">
+      <label for="scriptBox">Script Director (one cue per line: <code>move or costume or expression: line</code>)</label>
+      <textarea id="scriptBox" rows="6" spellcheck="false">Happy: Hi, I'm Larry!
+wave: Welcome to my stage.
+director: Today I'm a movie director.
+action: Lights, camera&hellip; action!
+conductor: Now I conduct the orchestra.
+conduct: One, two, three, four.
+bow: Thank you, you've been wonderful.</textarea>
+      <div class="row"><button id="scriptRun" type="button">Run script</button><button id="scriptStop" type="button">Cut!</button><button id="reelBtn" type="button">Show reel</button></div>
+    </div>
+    <div class="dev-card">
+      <strong>About the developer</strong>
+      <span>MD. Atiqul Islam (Atik)</span>
+      <a href="mailto:atik.cmttiu1001@gmail.com">atik.cmttiu1001@gmail.com</a>
+    </div>
+  </section>
+
+  <section>
+    <h3>Mouth frames</h3>
+    <div class="grid" id="mouthButtons"></div>
+  </section>
+
+  <section>
+    <h3>Speech phonemes</h3>
+    <div class="grid" id="phonemeButtons"></div>
+    <div class="row"><button id="previewPhonemes">Preview phonemes</button></div>
+  </section>
+
+  <section>
+    <h3>Expressions</h3>
+    <div class="grid" id="expressionButtons"></div>
+    <div class="row"><button id="previewExpressions">Preview expressions</button></div>
+  </section>
+
+  <section>
+    <h3>Eyes and brows</h3>
+    <label class="check"><input type="checkbox" id="autoBlink" checked> Natural blinking</label>
+    <label>Eyelids <select id="eyeShape">
+      <option value="soft" selected>Soft / Friendly</option><option value="open">Open</option><option value="wide">Wide</option><option value="relaxed">Relaxed</option><option value="narrow">Narrow</option><option value="happy">Happy (smiling eyes)</option><option value="sad">Sad</option><option value="worried">Worried</option><option value="angry">Angry</option><option value="furious">Furious</option><option value="suspicious">Suspicious</option><option value="squint">Squint</option><option value="sleepy">Sleepy</option><option value="wink">Wink</option><option value="closed">Closed</option>
+    </select></label>
+    <label>Pupil horizontal <input type="range" id="lookX" min="-48" max="48" value="0"></label>
+    <label>Pupil vertical <input type="range" id="lookY" min="-30" max="30" value="0"></label>
+    <label>Left eyebrow height <input type="range" id="browLY" min="-35" max="35" value="0"></label>
+    <label>Right eyebrow height <input type="range" id="browRY" min="-35" max="35" value="0"></label>
+    <label>Left eyebrow tilt <input type="range" id="browLR" min="-18" max="18" value="0"></label>
+    <label>Right eyebrow tilt <input type="range" id="browRR" min="-18" max="18" value="0"></label>
+    <label class="check"><input id="noseVisible" type="checkbox" checked> Show nose</label>
+    <label class="check"><input id="browsVisible" type="checkbox" checked> Show eyebrows</label>
+    <button id="reset">Reset face</button>
+  </section>
+  <p class="note">Lip sync follows the mouth-cue track: one mouth shape per sound, timed to Larry's narration.</p>
+</aside>
+<script src="./script.js"></script>
+<script src="./extras.js"></script>
+<script src="https://files.wuppetworkshop.com/rigs/larry/wardrobe/v1/costumes.js?v=1.11.1" data-start="keep"></script>
+<script src="https://files.wuppetworkshop.com/shows/larry-got-a-body/show-1.9.26.js?v=1.9.26"></script>
+</body>
+</html>
